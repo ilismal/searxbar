@@ -65,6 +65,7 @@ dependencies {
     // parcheadas que en el build.gradle.kts raíz.
     constraints {
         add("androidLintTool", "org.bouncycastle:bcprov-jdk18on:1.85")
+        add("androidLintTool", "org.bouncycastle:bcpkix-jdk18on:1.85")
         add("androidLintTool", "com.google.guava:guava:33.7.2-jre")
         add("androidLintTool", "org.apache.commons:commons-lang3:3.18.0")
     }
