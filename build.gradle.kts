@@ -6,6 +6,8 @@ buildscript {
             classpath("org.bouncycastle:bcprov-jdk18on:1.85")
             classpath("com.google.guava:guava:33.7.2-jre")
             classpath("org.apache.commons:commons-lang3:3.18.0")
+            // CVE-2026-53914 (deserialización insegura en la caché de build)
+            classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
         }
     }
 }
