@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+. Solo se copian los ajustes: el WebView guarda cookies de sesión (CF_Authorization) -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="app.searxbar_preferences.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="app.searxbar_preferences.xml" />
+    </device-transfer>
+</data-extraction-rules>

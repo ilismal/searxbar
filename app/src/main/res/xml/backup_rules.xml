@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hasta Android 11. Solo se copian los ajustes: el WebView guarda cookies de sesión (CF_Authorization) -->
+<full-backup-content>
+    <include domain="sharedpref" path="app.searxbar_preferences.xml" />
+</full-backup-content>

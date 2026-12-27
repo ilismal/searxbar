@@ -219,6 +219,7 @@ class MainActivity : AppCompatActivity() {
     private fun showEmptyState() {
         webView.stopLoading()
         webView.isVisible = false
+        authInProgress = false
         binding.progress.hide()
         binding.emptyState.isVisible = true
         backCallback.isEnabled = false
@@ -296,6 +297,8 @@ class MainActivity : AppCompatActivity() {
         return uri.host.equals(host, ignoreCase = true)
     }
 
+    private fun isHttp(uri: Uri): Boolean = uri.scheme?.lowercase() in setOf("http", "https")
+
     /** Abre un enlace ajeno a la instancia. Devuelve true si se ha gestionado fuera del WebView. */
     private fun openExternal(uri: Uri): Boolean = when (Prefs.linkMode(this)) {
         Prefs.LinkMode.WEBVIEW -> false
@@ -346,17 +349,23 @@ class MainActivity : AppCompatActivity() {
                     selector = null
                 }
             } else {
-                Intent(Intent.ACTION_VIEW, uri)
+                Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)
             }
             try {
                 startActivity(intent)
             } catch (e: ActivityNotFoundException) {
-                intent.getStringExtra("browser_fallback_url")?.let { webView.loadUrl(it) }
+                // Solo http(s): un "javascript:" se ejecutaría en la página principal
+                intent.getStringExtra("browser_fallback_url")?.toUri()?.takeIf(::isHttp)?.let(::openFallback)
                     ?: showMessage(getString(R.string.error_no_app))
             }
         } catch (e: Exception) {
             showMessage(getString(R.string.error_no_app))
         }
+    }
+
+    /** Alternativa web de un enlace intent: sigue las mismas reglas que un enlace normal. */
+    private fun openFallback(uri: Uri) {
+        if (isInstance(uri) || authInProgress || !openExternal(uri)) webView.loadUrl(uri.toString())
     }
 
     private fun shareUrl(url: String) {
@@ -395,6 +404,8 @@ class MainActivity : AppCompatActivity() {
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            allowFileAccess = false
+            allowContentAccess = false
             loadWithOverviewMode = true
             useWideViewPort = true
             builtInZoomControls = true
@@ -465,7 +476,7 @@ class MainActivity : AppCompatActivity() {
             }
             else -> null
         }
-        return url?.takeIf { it.toUri().scheme?.lowercase() in setOf("http", "https") }
+        return url?.takeIf { isHttp(it.toUri()) }
     }
 
     private fun syncQueryFromUrl(url: String?) {
@@ -479,9 +490,15 @@ class MainActivity : AppCompatActivity() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val uri = request.url
             return when {
-                uri.scheme?.lowercase() !in setOf("http", "https") -> { openNonHttp(uri); true }
-                // Redirección al login de Cloudflare Access: se sigue dentro de la app
-                CloudflareAccess.isAccessUrl(uri) -> { authInProgress = true; false }
+                !isHttp(uri) -> {
+                    // Un iframe no puede abrir otras apps sin que el usuario lo toque
+                    if (request.isForMainFrame || request.hasGesture()) openNonHttp(uri)
+                    true
+                }
+                // Login de Cloudflare Access: se sigue dentro de la app. Cualquiera puede crear un equipo en
+                // cloudflareaccess.com, así que fuera de la instancia solo vale si se llega por redirección
+                CloudflareAccess.isAccessUrl(uri, instance) &&
+                    (isInstance(uri) || request.isRedirect || authInProgress) -> { authInProgress = true; false }
                 isInstance(uri) -> false
                 // Durante el login, el proveedor de identidad (Google, GitHub, Okta...) también se queda dentro
                 authInProgress -> false
@@ -492,7 +509,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
             val uri = url.toUri()
-            if (CloudflareAccess.isAccessUrl(uri)) authInProgress = true
+            if (CloudflareAccess.isAccessUrl(uri, instance)) authInProgress = true
             else if (isInstance(uri)) authInProgress = false
             binding.progress.show()
         }
@@ -505,7 +522,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, response: WebResourceResponse) {
             if (!request.isForMainFrame) return
-            val fromInstanceOrAccess = isInstance(request.url) || CloudflareAccess.isAccessUrl(request.url)
+            val fromInstanceOrAccess = isInstance(request.url) || CloudflareAccess.isAccessUrl(request.url, instance)
             if (fromInstanceOrAccess && response.statusCode in setOf(401, 403)) {
                 showAccessDenied(request.url)
             }

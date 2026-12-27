@@ -17,9 +17,12 @@ object CloudflareAccess {
     private const val ACCESS_PATH_PREFIX = "/cdn-cgi/access/"
     private const val SESSION_COOKIE = "CF_Authorization"
 
-    fun isAccessUrl(uri: Uri): Boolean {
+    /** La ruta de Access solo cuenta en el dominio de la instancia: cualquier otra web podría imitarla. */
+    fun isAccessUrl(uri: Uri, instance: String?): Boolean {
         val host = uri.host?.lowercase() ?: return false
-        return host.endsWith(TEAM_DOMAIN_SUFFIX) || uri.path.orEmpty().startsWith(ACCESS_PATH_PREFIX)
+        if (host.endsWith(TEAM_DOMAIN_SUFFIX)) return true
+        val instanceHost = instance?.let { Uri.parse(it).host?.lowercase() }
+        return host == instanceHost && uri.path.orEmpty().startsWith(ACCESS_PATH_PREFIX)
     }
 
     fun logoutUrl(instance: String): String =
