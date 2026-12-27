@@ -46,7 +46,6 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val ACTION_FOCUS_SEARCH = "app.searxbar.action.FOCUS_SEARCH"
         private const val STATE_WEBVIEW = "webview"
-        private const val STATE_SHOWING_RESULTS = "showing_results"
     }
 
     private lateinit var binding: ActivityMainBinding
@@ -87,7 +86,7 @@ class MainActivity : AppCompatActivity() {
         setupWebView()
 
         val webState = savedInstanceState?.getBundle(STATE_WEBVIEW)
-        if (webState != null && savedInstanceState.getBoolean(STATE_SHOWING_RESULTS)) {
+        if (webState != null) {
             webView.restoreState(webState)
             showResults()
         } else {
@@ -124,8 +123,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBundle(STATE_WEBVIEW, Bundle().also { webView.saveState(it) })
-        outState.putBoolean(STATE_SHOWING_RESULTS, webView.isVisible)
+        if (webView.isVisible) outState.putBundle(STATE_WEBVIEW, Bundle().also { webView.saveState(it) })
     }
 
     override fun onDestroy() {
@@ -137,7 +135,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleIntent(intent: Intent?) {
         when (intent?.action) {
-            Intent.ACTION_SEARCH, Intent.ACTION_WEB_SEARCH ->
+            Intent.ACTION_WEB_SEARCH ->
                 intent.getStringExtra(SearchManager.QUERY)?.let(::search)
             Intent.ACTION_SEND ->
                 intent.getStringExtra(Intent.EXTRA_TEXT)?.let(::search)
@@ -197,10 +195,10 @@ class MainActivity : AppCompatActivity() {
             suggestionAdapter.submit(emptyList())
             return
         }
-        val userAgent = webView.settings.userAgentString
-        val cookies = CookieManager.getInstance().getCookie(base)
         suggestionJob = lifecycleScope.launch {
             delay(250) // espera a que se deje de teclear
+            val userAgent = webView.settings.userAgentString
+            val cookies = CookieManager.getInstance().getCookie(base)
             val results = Suggestions.fetch(base, query, source, userAgent, cookies)
             val input = binding.searchInput
             if (!input.hasFocus() || input.text.toString().trim() != query) return@launch
@@ -517,7 +515,6 @@ class MainActivity : AppCompatActivity() {
         override fun onPageFinished(view: WebView, url: String) {
             binding.progress.hide()
             syncQueryFromUrl(url)
-            CookieManager.getInstance().flush()
         }
 
         override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, response: WebResourceResponse) {

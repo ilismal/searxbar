@@ -59,15 +59,12 @@ páginas del proveedor de identidad mientras dura el login; al completar la aute
 
 ## Compilar
 
-Requisitos: Android Studio (o JDK 17–22 + Android SDK 35).
+Requisitos: Android Studio (o JDK 17 o posterior + Android SDK 37).
 
 ```sh
 ./gradlew assembleDebug
 # APK en app/build/outputs/apk/debug/app-debug.apk
 ```
-
-> Gradle 8.9 no funciona con Java 23 o superior. Si Android Studio avisa de que la versión de la JVM es
-> incompatible, ve a *Settings → Build Tools → Gradle → Gradle JDK* y elige un JDK 21.
 
 ### Release firmada
 
@@ -95,7 +92,7 @@ app/src/main/java/app/searxbar/
 ├── SearxSpace.kt             # Descarga y filtrado del listado de searx.space
 ├── SearchWidgetProvider.kt   # Widget de pantalla de inicio
 ├── Prefs.kt                  # Preferencias y normalización de URLs
-└── SearxBarApp.kt            # Colores dinámicos y valores por defecto
+└── SearxBarApp.kt            # Colores dinámicos
 ```
 
 ## Licencia

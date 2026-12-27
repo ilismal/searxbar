@@ -5,10 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <queries>
-        <!-- Necesario para detectar navegadores con soporte de Custom Tabs -->
-        <intent>
-            <action android:name="android.support.customtabs.action.CustomTabsService" />
-        </intent>
+        <!-- Necesario para averiguar cuál es el navegador predeterminado -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
