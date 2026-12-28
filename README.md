@@ -1,3 +1,8 @@
+<p align="right">
+  <img src="docs/bandera-es.svg" alt="" width="18" height="13"> <strong>Español</strong> ·
+  <a href="README.en.md"><img src="docs/bandera-en.svg" alt="" width="18" height="13"> English</a>
+</p>
+
 # SearxBar
 
 Aplicación Android sencilla para buscar en tu instancia de [SearXNG](https://github.com/searxng/searxng),
@@ -26,6 +31,8 @@ con diseño Material 3, widget para la pantalla de inicio y soporte para instanc
   o el proveedor configurado en la instancia). Funcionan también con Cloudflare Access.
 - **Mantén pulsado un enlace** para abrirlo en el navegador predeterminado, copiarlo o compartirlo.
 - Integración con el sistema: *Compartir → SearxBar*, *Buscar con SearxBar* al seleccionar texto y búsquedas web (`WEB_SEARCH`).
+- **En español e inglés**: usa el idioma del sistema o, desde Android 13, el que elijas para la app en
+  *Ajustes del sistema → Idiomas → Idiomas de las aplicaciones*.
 
 ## Instalación
 
@@ -94,6 +101,10 @@ app/src/main/java/app/searxbar/
 ├── Prefs.kt                  # Preferencias y normalización de URLs
 └── SearxBarApp.kt            # Colores dinámicos
 ```
+
+Los textos están en `app/src/main/res/values/strings.xml` (inglés, idioma por defecto) y
+`app/src/main/res/values-es/strings.xml` (español). La página web está en `docs/`, con la versión inglesa en `docs/en/`.
+El código y sus comentarios están en español.
 
 ## Licencia
 
