@@ -49,6 +49,12 @@ android {
     buildFeatures {
         viewBinding = true
     }
+    androidResources {
+        // Permite elegir el idioma de la app en los ajustes del sistema (Android 13+)
+        generateLocaleConfig = true
+        // Sin los demás idiomas de las bibliotecas, que se mezclarían con el inglés de la app
+        localeFilters += listOf("en", "es")
+    }
 }
 
 dependencies {

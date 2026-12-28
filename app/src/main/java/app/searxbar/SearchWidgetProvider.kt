@@ -12,6 +12,11 @@ import android.widget.RemoteViews
 /** Widget de pantalla de inicio con forma de barra de búsqueda. */
 class SearchWidgetProvider : AppWidgetProvider() {
 
+    override fun onReceive(context: Context, intent: Intent) {
+        // El texto del widget queda fijado al crearlo: hay que rehacerlo si cambia el idioma
+        if (intent.action == Intent.ACTION_LOCALE_CHANGED) updateAll(context) else super.onReceive(context, intent)
+    }
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         val views = buildViews(context)
         appWidgetIds.forEach { manager.updateAppWidget(it, views) }

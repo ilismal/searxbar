@@ -1,76 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SearxBar</string>
+    <!-- Inglés: idioma por defecto. El español está en values-es/ -->
+    <string name="app_name" translatable="false">SearxBar</string>
 
-    <string name="search_hint">Buscar con SearXNG</string>
-    <string name="search_in">Buscar en %1$s</string>
+    <string name="search_hint">Search with SearXNG</string>
+    <string name="search_in">Search on %1$s</string>
 
-    <string name="empty_title">Busca en SearXNG</string>
-    <string name="empty_message">Instancia: %1$s</string>
-    <string name="empty_title_unconfigured">Configura tu instancia</string>
-    <string name="empty_message_unconfigured">Introduce la URL de tu instancia de SearXNG en los ajustes para empezar a buscar.</string>
+    <string name="empty_title">Search on SearXNG</string>
+    <string name="empty_message">Instance: %1$s</string>
+    <string name="empty_title_unconfigured">Set up your instance</string>
+    <string name="empty_message_unconfigured">Enter the URL of your SearXNG instance in the settings to start searching.</string>
 
-    <string name="action_configure">Introducir URL</string>
-    <string name="action_pick_public">Elegir de searx.space</string>
-    <string name="action_home">Página de la instancia</string>
-    <string name="action_refresh">Recargar</string>
-    <string name="action_share">Compartir enlace</string>
-    <string name="action_open_browser">Abrir en el navegador</string>
-    <string name="action_logout">Cerrar sesión de Cloudflare Access</string>
-    <string name="action_login">Iniciar sesión</string>
-    <string name="action_back">Atrás</string>
-    <string name="action_clear">Borrar</string>
-    <string name="action_search_with">Buscar con SearxBar</string>
+    <string name="action_configure">Enter URL</string>
+    <string name="action_pick_public">Choose from searx.space</string>
+    <string name="action_home">Instance home page</string>
+    <string name="action_refresh">Reload</string>
+    <string name="action_share">Share link</string>
+    <string name="action_open_browser">Open in browser</string>
+    <string name="action_logout">Sign out of Cloudflare Access</string>
+    <string name="action_login">Sign in</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_search_with">Search with SearxBar</string>
 
-    <string name="ctx_open_browser">Abrir en el navegador predeterminado</string>
-    <string name="ctx_copy_link">Copiar enlace</string>
-    <string name="ctx_share_link">Compartir enlace</string>
-    <string name="link_copied">Enlace copiado</string>
+    <string name="ctx_open_browser">Open in default browser</string>
+    <string name="ctx_copy_link">Copy link</string>
+    <string name="ctx_share_link">Share link</string>
+    <string name="link_copied">Link copied</string>
 
-    <string name="access_denied">Acceso denegado por el servidor. Puede que tu sesión de Cloudflare Access haya caducado.</string>
-    <string name="error_loading">No se pudo cargar la página: %1$s</string>
-    <string name="error_no_app">No hay ninguna aplicación para abrir este enlace</string>
+    <string name="access_denied">Access denied by the server. Your Cloudflare Access session may have expired.</string>
+    <string name="error_loading">Couldn’t load the page: %1$s</string>
+    <string name="error_no_app">No app can open this link</string>
 
-    <string name="settings_title">Ajustes</string>
-    <string name="pref_category_instance">Instancia</string>
-    <string name="pref_instance_title">URL de la instancia de SearXNG</string>
-    <string name="pref_instance_dialog">Por ejemplo: https://search.ejemplo.com</string>
-    <string name="pref_instance_hint">https://search.ejemplo.com</string>
-    <string name="pref_instance_not_set">Sin configurar</string>
-    <string name="pref_instance_invalid">URL no válida. Usa una dirección http:// o https://</string>
+    <string name="settings_title">Settings</string>
+    <string name="pref_category_instance">Instance</string>
+    <string name="pref_instance_title">SearXNG instance URL</string>
+    <string name="pref_instance_dialog">For example: https://search.example.com</string>
+    <string name="pref_instance_hint">https://search.example.com</string>
+    <string name="pref_instance_not_set">Not set</string>
+    <string name="pref_instance_invalid">Invalid URL. Use an http:// or https:// address</string>
 
-    <string name="pref_pick_public_title">Elegir una instancia pública</string>
-    <string name="pref_pick_public_summary">Del listado de searx.space</string>
+    <string name="pref_pick_public_title">Choose a public instance</string>
+    <string name="pref_pick_public_summary">From the searx.space list</string>
 
-    <string name="pref_category_browsing">Navegación</string>
-    <string name="pref_link_mode_title">Abrir resultados en</string>
-    <string name="pref_suggestions_title">Sugerencias de búsqueda</string>
+    <string name="pref_category_browsing">Browsing</string>
+    <string name="pref_link_mode_title">Open results in</string>
+    <string name="pref_suggestions_title">Search suggestions</string>
 
-    <string name="pref_category_access">Cloudflare Access</string>
-    <string name="pref_hide_ua_title">Compatibilidad con proveedores de identidad</string>
-    <string name="pref_hide_ua_summary">Oculta que la app es un WebView. Necesario para iniciar sesión con Google y otros proveedores que bloquean WebViews.</string>
-    <string name="pref_clear_data_title">Borrar cookies y datos</string>
-    <string name="pref_clear_data_summary">Cierra la sesión de Cloudflare Access y borra las preferencias guardadas por la instancia</string>
-    <string name="pref_clear_data_confirm">Se borrarán todas las cookies, la caché y el almacenamiento web. Tendrás que volver a iniciar sesión.</string>
-    <string name="pref_clear_data_done">Datos borrados</string>
+    <string name="pref_category_access" translatable="false">Cloudflare Access</string>
+    <string name="pref_hide_ua_title">Identity provider compatibility</string>
+    <string name="pref_hide_ua_summary">Hides that the app is a WebView. Needed to sign in with Google and other providers that block WebViews.</string>
+    <string name="pref_clear_data_title">Clear cookies and data</string>
+    <string name="pref_clear_data_summary">Signs out of Cloudflare Access and clears the preferences saved by the instance</string>
+    <string name="pref_clear_data_confirm">All cookies, cache and web storage will be cleared. You will have to sign in again.</string>
+    <string name="pref_clear_data_done">Data cleared</string>
 
-    <string name="picker_title">Instancias públicas</string>
-    <string name="picker_filter_hint">Filtrar por nombre</string>
-    <string name="picker_note">Datos de searx.space, ordenadas por velocidad de búsqueda. Las instancias públicas las mantienen voluntarios y pueden limitar las búsquedas.</string>
-    <string name="picker_error">No se pudo descargar el listado: %1$s</string>
-    <string name="picker_retry">Reintentar</string>
-    <string name="picker_search_time">%1$s s</string>
-    <string name="picker_uptime">%1$s %% disponible</string>
-    <string name="picker_tls">TLS %1$s</string>
-    <string name="picker_no_data">Sin datos de rendimiento</string>
-    <string name="picker_current">Instancia actual</string>
+    <string name="picker_title">Public instances</string>
+    <string name="picker_filter_hint">Filter by name</string>
+    <string name="picker_note">Data from searx.space, sorted by search speed. Public instances are run by volunteers and may limit searches.</string>
+    <string name="picker_error">Couldn’t download the list: %1$s</string>
+    <string name="picker_retry">Retry</string>
+    <string name="picker_search_time" translatable="false">%1$s s</string>
+    <string name="picker_uptime">%1$s%% uptime</string>
+    <string name="picker_tls" translatable="false">TLS %1$s</string>
+    <string name="picker_no_data">No performance data</string>
+    <string name="picker_current">Current instance</string>
 
-    <string name="widget_label">Barra de búsqueda</string>
-    <string name="widget_description">Busca en tu instancia de SearXNG desde la pantalla de inicio</string>
+    <string name="widget_label">Search bar</string>
+    <string name="widget_description">Search your SearXNG instance from the home screen</string>
 
     <string-array name="suggestions_entries">
-        <item>Desactivadas</item>
-        <item>Según las preferencias de la instancia</item>
+        <item>Off</item>
+        <item>As set in the instance preferences</item>
         <item>DuckDuckGo</item>
         <item>Google</item>
         <item>Qwant</item>
@@ -84,9 +85,9 @@
     </string-array>
 
     <string-array name="link_mode_entries">
-        <item>Pestaña integrada (Custom Tab)</item>
-        <item>Navegador predeterminado</item>
-        <item>Dentro de la aplicación</item>
+        <item>In-app tab (Custom Tab)</item>
+        <item>Default browser</item>
+        <item>Inside the app</item>
     </string-array>
     <string-array name="link_mode_values" translatable="false">
         <item>custom_tab</item>
