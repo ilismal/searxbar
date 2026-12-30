@@ -493,16 +493,25 @@ class MainActivity : AppCompatActivity() {
                     if (request.isForMainFrame || request.hasGesture()) openNonHttp(uri)
                     true
                 }
-                // Login de Cloudflare Access: se sigue dentro de la app. Cualquiera puede crear un equipo en
-                // cloudflareaccess.com, así que fuera de la instancia solo vale si se llega por redirección
-                CloudflareAccess.isAccessUrl(uri, instance) &&
-                    (isInstance(uri) || request.isRedirect || authInProgress) -> { authInProgress = true; false }
+                isAccessLogin(view, request) -> { authInProgress = true; false }
                 isInstance(uri) -> false
                 // Durante el login, el proveedor de identidad (Google, GitHub, Okta...) también se queda dentro
                 authInProgress -> false
                 !request.isForMainFrame -> false
                 else -> openExternal(uri)
             }
+        }
+
+        /**
+         * Login de Cloudflare Access: se sigue dentro de la app. Cualquiera puede crear un equipo en
+         * cloudflareaccess.com, así que fuera de la instancia no vale un enlace que toque el usuario:
+         * tiene que llevar hasta allí el servidor (302) o la propia página de la instancia (JavaScript
+         * o meta refresh).
+         */
+        private fun isAccessLogin(view: WebView, request: WebResourceRequest): Boolean {
+            if (!CloudflareAccess.isAccessUrl(request.url, instance)) return false
+            if (isInstance(request.url) || authInProgress || request.isRedirect) return true
+            return request.isForMainFrame && !request.hasGesture() && view.url?.toUri()?.let(::isInstance) == true
         }
 
         override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
