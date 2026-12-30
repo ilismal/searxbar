@@ -31,8 +31,7 @@ con diseño Material 3, widget para la pantalla de inicio y soporte para instanc
   o el proveedor configurado en la instancia). Funcionan también con Cloudflare Access.
 - **Mantén pulsado un enlace** para abrirlo en el navegador predeterminado, copiarlo o compartirlo.
 - Integración con el sistema: *Compartir → SearxBar*, *Buscar con SearxBar* al seleccionar texto y búsquedas web (`WEB_SEARCH`).
-- **En español e inglés**: usa el idioma del sistema o, desde Android 13, el que elijas para la app en
-  *Ajustes del sistema → Idiomas → Idiomas de las aplicaciones*.
+- **En español e inglés**: usa el idioma del sistema o el que elijas en *Ajustes → Idioma*.
 
 ## Instalación
 
@@ -92,7 +91,7 @@ y ejecuta `./gradlew assembleRelease`. Sin ese fichero, el APK de release se gen
 app/src/main/java/app/searxbar/
 ├── MainActivity.kt           # Barra de búsqueda + WebView, navegación y Cloudflare Access
 ├── CloudflareAccess.kt       # Detección de URLs de Access, logout y borrado de sesión
-├── SettingsActivity.kt       # Ajustes (instancia, enlaces, compatibilidad, borrar datos)
+├── SettingsActivity.kt       # Ajustes (instancia, enlaces, compatibilidad, borrar datos, idioma)
 ├── InstancePickerActivity.kt # Selector de instancias públicas
 ├── Suggestions.kt            # Sugerencias vía /autocompleter de la instancia
 ├── SuggestionAdapter.kt      # Desplegable de sugerencias

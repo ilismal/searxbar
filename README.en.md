@@ -31,8 +31,7 @@ design, a home screen widget and support for instances protected with
   configured in the instance). They work with Cloudflare Access too.
 - **Long-press a link** to open it in the default browser, copy it or share it.
 - System integration: *Share → SearxBar*, *Search with SearxBar* when selecting text, and web searches (`WEB_SEARCH`).
-- **In English and Spanish**: it uses the system language or, from Android 13 on, the one you choose for the app in
-  *system Settings → Languages → App languages*.
+- **In English and Spanish**: it uses the system language or the one you choose in *Settings → Language*.
 
 ## Installation
 
@@ -92,7 +91,7 @@ and run `./gradlew assembleRelease`. Without that file, the release APK is built
 app/src/main/java/app/searxbar/
 ├── MainActivity.kt           # Search bar + WebView, navigation and Cloudflare Access
 ├── CloudflareAccess.kt       # Access URL detection, sign-out and session removal
-├── SettingsActivity.kt       # Settings (instance, links, compatibility, clear data)
+├── SettingsActivity.kt       # Settings (instance, links, compatibility, clear data, language)
 ├── InstancePickerActivity.kt # Public instance picker
 ├── Suggestions.kt            # Suggestions through the instance's /autocompleter
 ├── SuggestionAdapter.kt      # Suggestions dropdown

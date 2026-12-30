@@ -55,6 +55,9 @@
     <string name="pref_clear_data_confirm">All cookies, cache and web storage will be cleared. You will have to sign in again.</string>
     <string name="pref_clear_data_done">Data cleared</string>
 
+    <string name="pref_category_app">App</string>
+    <string name="pref_language_title">Language</string>
+
     <string name="picker_title">Public instances</string>
     <string name="picker_filter_hint">Filter by name</string>
     <string name="picker_note">Data from searx.space, sorted by search speed. Public instances are run by volunteers and may limit searches.</string>
@@ -93,5 +96,17 @@
         <item>custom_tab</item>
         <item>browser</item>
         <item>webview</item>
+    </string-array>
+
+    <!-- Cada idioma, con su propio nombre. Un valor vacío es el idioma del sistema -->
+    <string-array name="language_entries">
+        <item>System language</item>
+        <item>English</item>
+        <item>Español</item>
+    </string-array>
+    <string-array name="language_values" translatable="false">
+        <item></item>
+        <item>en</item>
+        <item>es</item>
     </string-array>
 </resources>

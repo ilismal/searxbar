@@ -77,6 +77,16 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/search_widget_info" />
         </receiver>
+
+        <!-- Recuerda el idioma elegido en los ajustes de la app antes de Android 13 -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="@bool/appcompat_stores_language" />
+        </service>
     </application>
 
 </manifest>

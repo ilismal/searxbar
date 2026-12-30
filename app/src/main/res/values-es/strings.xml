@@ -51,6 +51,9 @@
     <string name="pref_clear_data_confirm">Se borrarán todas las cookies, la caché y el almacenamiento web. Tendrás que volver a iniciar sesión.</string>
     <string name="pref_clear_data_done">Datos borrados</string>
 
+    <string name="pref_category_app">Aplicación</string>
+    <string name="pref_language_title">Idioma</string>
+
     <string name="picker_title">Instancias públicas</string>
     <string name="picker_filter_hint">Filtrar por nombre</string>
     <string name="picker_note">Datos de searx.space, ordenadas por velocidad de búsqueda. Las instancias públicas las mantienen voluntarios y pueden limitar las búsquedas.</string>
@@ -75,5 +78,11 @@
         <item>Pestaña integrada (Custom Tab)</item>
         <item>Navegador predeterminado</item>
         <item>Dentro de la aplicación</item>
+    </string-array>
+
+    <string-array name="language_entries">
+        <item>Idioma del sistema</item>
+        <item>English</item>
+        <item>Español</item>
     </string-array>
 </resources>

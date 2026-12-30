@@ -8,13 +8,16 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 
 /** Widget de pantalla de inicio con forma de barra de búsqueda. */
 class SearchWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        // Antes de Android 13 el contexto no trae el idioma elegido en los ajustes de la app
+        val localized = ContextCompat.getContextForLanguage(context)
         // El texto del widget queda fijado al crearlo: hay que rehacerlo si cambia el idioma
-        if (intent.action == Intent.ACTION_LOCALE_CHANGED) updateAll(context) else super.onReceive(context, intent)
+        if (intent.action == Intent.ACTION_LOCALE_CHANGED) updateAll(localized) else super.onReceive(localized, intent)
     }
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {

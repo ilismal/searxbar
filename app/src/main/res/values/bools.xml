@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Antes de Android 13, el idioma elegido en la app lo guarda AppCompat -->
+    <bool name="appcompat_stores_language">true</bool>
+</resources>

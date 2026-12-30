@@ -46,4 +46,16 @@
             app:summary="@string/pref_clear_data_summary"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
+
+    <!-- No se guarda en las preferencias: el idioma lo guarda Android (o AppCompat antes de Android 13) -->
+    <PreferenceCategory app:title="@string/pref_category_app" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="language"
+            app:title="@string/pref_language_title"
+            app:entries="@array/language_entries"
+            app:entryValues="@array/language_values"
+            app:persistent="false"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
 </PreferenceScreen>

@@ -12,6 +12,7 @@ object Prefs {
     const val KEY_CLEAR_DATA = "clear_data"
     const val KEY_PICK_PUBLIC = "pick_public_instance"
     const val KEY_SUGGESTIONS = "suggestions"
+    const val KEY_LANGUAGE = "language"
 
     enum class LinkMode { CUSTOM_TAB, BROWSER, WEBVIEW }
 

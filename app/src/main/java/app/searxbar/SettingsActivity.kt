@@ -11,10 +11,13 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.preference.EditTextPreference
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import app.searxbar.databinding.ActivitySettingsBinding
@@ -39,6 +42,9 @@ class SettingsActivity : AppCompatActivity() {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.settings_container, SettingsFragment())
                 .commit()
+        } else {
+            // Al cambiar el idioma se recrea la pantalla. Antes de Android 13 nadie avisa al widget
+            SearchWidgetProvider.updateAll(this)
         }
     }
 
@@ -93,6 +99,18 @@ class SettingsActivity : AppCompatActivity() {
                     .show()
                 true
             }
+
+            findPreference<ListPreference>(Prefs.KEY_LANGUAGE)?.setOnPreferenceChangeListener { _, newValue ->
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(newValue as String))
+                true
+            }
+        }
+
+        override fun onStart() {
+            super.onStart()
+            // También se puede cambiar en los ajustes del sistema, donde puede llevar región (es-ES)
+            findPreference<ListPreference>(Prefs.KEY_LANGUAGE)?.value =
+                AppCompatDelegate.getApplicationLocales()[0]?.language.orEmpty()
         }
 
         private fun clearWebData() {
